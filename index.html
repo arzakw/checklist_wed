@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perancang & Bajet Kahwin — KL / Selangor (Pengantin Sarawak)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e5dfd3;
+      --border-strong: #d4cbb9;
+      --text: #1f2924;
+      --muted: #64706a;
+      --primary: #1b5e4b;
+      --primary-hover: #144738;
+      --primary-soft: #e7f2ee;
+      --gold: #a67c37;
+      --gold-soft: #fbf4e6;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --info: #175cd3;
+      --info-soft: #eff8ff;
+      --warn: #b54708;
+      --warn-soft: #fffaeb;
+      --success: #067647;
+      --success-soft: #ecfdf3;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 2px 10px rgba(27, 46, 38, 0.05);
+      --shadow-lg: 0 12px 30px rgba(27, 46, 38, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #164b3c 0%, #1f6a54 60%, #2a7860 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-title h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .couple-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+    }
+
+    .meta-pill input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      outline: none;
+      width: 165px;
+    }
+
+    .meta-pill input[type="date"] {
+      width: 132px;
+      color-scheme: dark;
+    }
+
+    .meta-pill input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 400;
+    }
+
+    .countdown-badge {
+      background: #f5d896;
+      color: #2f2309;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .save-status {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ce9a6;
+      display: inline-block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-soft); transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-hero {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+    .btn-hero:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-gold {
+      background: #f5d896;
+      border-color: #e7c26c;
+      color: #2f2309;
+    }
+    .btn-gold:hover { background: #efd081; }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecdca;
+      background: #fff;
+    }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kpi-card.highlight {
+      border-color: #b7dfd2;
+      background: linear-gradient(180deg, #ffffff 0%, #f3faf7 100%);
+    }
+
+    .kpi-card.balance .kpi-value { color: var(--danger); }
+    .kpi-card.balance.paid .kpi-value { color: var(--success); }
+
+    .progress-bar {
+      height: 8px;
+      background: #ece7dc;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1b5e4b, #369477);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .input, .select {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 94, 75, 0.12);
+    }
+
+    .search-input { min-width: 210px; flex: 1; max-width: 300px; }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--gold-soft);
+      border: 1px solid #ecd8ad;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Phase Accordion */
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .phase-card.separate-card {
+      border-color: #e6d2a5;
+    }
+
+    .phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .phase-card.separate-card .phase-header {
+      background: #fdf9f0;
+    }
+
+    .phase-header:hover { background: #f3efe6; }
+
+    .phase-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 250px;
+    }
+
+    .chevron {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .phase-card.collapsed .chevron { transform: rotate(-90deg); }
+    .phase-card.collapsed .phase-body { display: none; }
+    .phase-card.collapsed .phase-header { border-bottom: none; }
+
+    .phase-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .phase-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .time-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .phase-totals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pt-box { text-align: right; }
+    .pt-box span { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .pt-box strong { font-size: 0.92rem; }
+    .pt-box.baki strong { color: var(--danger); }
+    .pt-box.baki.zero strong { color: var(--success); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+      font-size: 0.85rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #fcfbf8;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f0ece3;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.is-done { background: #f8fcf9; }
+    tr.is-done .item-name { text-decoration: line-through; color: var(--muted); }
+    tr.is-skip { opacity: 0.52; background: #fafafa; }
+    tr.is-skip .item-name { text-decoration: line-through; }
+
+    .check-cell { width: 38px; text-align: center; }
+
+    .check-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+    }
+
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .item-cell { min-width: 240px; max-width: 310px; }
+
+    .item-name-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text);
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .item-name-input:hover, .item-name-input:focus {
+      border-color: var(--border-strong);
+      background: #fff;
+      outline: none;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      background: #f1ede5;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin: 3px 0 0 5px;
+    }
+
+    .auto-buffer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #ead4a3;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .select-inline {
+      padding: 5px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.78rem;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 132px;
+    }
+
+    .status-select {
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .st-Belum { background: #f2f4f7; color: #475467; border-color: #e4e7ec; }
+    .st-Proses { background: var(--warn-soft); color: var(--warn); border-color: #fedf89; }
+    .st-Deposit { background: var(--info-soft); color: var(--info); border-color: #b2ddff; }
+    .st-Selesai { background: var(--success-soft); color: var(--success); border-color: #abefc6; }
+    .st-Skip { background: #f4f3f1; color: #8c8a84; border-color: #dddad3; }
+
+    /* Reference rate chips */
+    .ref-rates {
+      display: flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .rate-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-align: center;
+      min-width: 58px;
+      transition: all 0.12s;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-chip span {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--muted);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .rate-chip strong { color: var(--text); font-weight: 700; }
+
+    .rate-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .rate-chip.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .rate-chip.active span, .rate-chip.active strong { color: #fff; }
+
+    /* Numeric inputs */
+    .num-input {
+      width: 96px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      text-align: right;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 94, 75, 0.12);
+    }
+
+    .num-input:disabled {
+      background: #f5f2ea;
+      color: var(--gold);
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+
+    .baki-val {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .baki-due { color: var(--danger); }
+    .baki-zero { color: var(--success); }
+    .baki-over { color: var(--info); }
+
+    .baki-hint {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .note-input {
+      width: 180px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .note-input:hover, .note-input:focus {
+      border-color: var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: #b5b0a6;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .del-btn:hover { color: var(--danger); background: var(--danger-soft); }
+
+    .phase-footer {
+      padding: 10px 16px;
+      background: #fcfbf8;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Summary & Guide Tab */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 0;
+      font-size: 0.84rem;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #f0ece3;
+    }
+
+    .mini-table tr.total-row td {
+      font-weight: 800;
+      background: var(--primary-soft);
+      border-top: 2px solid #b7dfd2;
+    }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #efeae0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    .guide-list li { margin-bottom: 8px; }
+
+    .callout {
+      background: var(--gold-soft);
+      border: 1px solid #ead4a3;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 21, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal h3 { margin: 0 0 14px; font-size: 1.1rem; color: var(--primary); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f2924;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 1100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 18px 16px; }
+      .hero-title h1 { font-size: 1.25rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero-actions, .toolbar, .tabs-bar, .del-btn, .phase-footer, .modal-backdrop { display: none !important; }
+      .phase-card.collapsed .phase-body { display: block !important; }
+      .hero { background: #1b5e4b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { padding: 0; max-width: 100%; }
+      table { min-width: 0; font-size: 0.74rem; }
+      .num-input, .note-input, .select-inline { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title">
+          <h1>Perancang & Bajet Kahwin — KL / Selangor</h1>
+          <p class="hero-subtitle">Majlis Pihak Perempuan di Kuala Lumpur (Pengantin Perempuan Sarawak) &bull; Susunan Mengikut Fasa</p>
+          <div class="couple-meta">
+            <label class="meta-pill">
+              Pasangan:
+              <input id="coupleName" type="text" placeholder="Contoh: Ariff & Pasangan" />
+            </label>
+            <label class="meta-pill">
+              Tarikh Majlis:
+              <input id="weddingDate" type="date" />
+            </label>
+            <span id="countdownBadge" class="countdown-badge hidden"></span>
+            <span class="save-status"><span class="save-dot"></span><span id="saveText">Disimpan automatik</span></span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="exportCSV()">Export CSV (Excel)</button>
+          <button class="btn btn-hero" onclick="exportJSON()">Backup JSON</button>
+          <button class="btn btn-hero" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          <input id="importFile" type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          <button class="btn btn-hero" onclick="window.print()">Cetak / PDF</button>
+          <button class="btn btn-hero" onclick="resetAll()">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Bajet Pilihan (Majlis + 10%)</div>
+        <div class="kpi-value" id="kpiBudget">RM 0</div>
+        <div class="kpi-sub" id="kpiBudgetSub">Kos berasingan: RM 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kos Sebenar Direkod</div>
+        <div class="kpi-value" id="kpiActual">RM 0</div>
+        <div class="kpi-sub" id="kpiVariance">Belum ada kos sebenar</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Deposit / Sudah Dibayar</div>
+        <div class="kpi-value" id="kpiDeposit">RM 0</div>
+        <div class="kpi-sub" id="kpiDepositPct">0% daripada jumlah</div>
+      </div>
+      <div class="kpi-card balance" id="kpiBalanceCard">
+        <div class="kpi-label">Baki Perlu Dibayar</div>
+        <div class="kpi-value" id="kpiBalance">RM 0</div>
+        <div class="kpi-sub">Formula: Kos Sebenar - Deposit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kemajuan Checklist</div>
+        <div class="kpi-value" id="kpiProgress">0%</div>
+        <div class="kpi-sub" id="kpiProgressSub">0 daripada 0 item selesai</div>
+        <div class="progress-bar"><div class="progress-fill" id="kpiProgressBar" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <!-- Tabs & Quick Presets -->
+    <div class="tabs-bar">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtnPlanner" onclick="switchTab('planner')">Checklist & Bajet (Ikut Fasa)</button>
+        <button class="tab-btn" id="tabBtnSummary" onclick="switchTab('summary')">Ringkasan Kos & Panduan JAWI-Sarawak</button>
+      </div>
+      <div class="preset-strip">
+        <span>Auto-isi Bajet Pilihan:</span>
+        <button class="btn btn-sm" onclick="applyPreset('jimat')">Guna Jimat KL</button>
+        <button class="btn btn-sm btn-primary" onclick="applyPreset('standard')">Guna Standard KL</button>
+        <button class="btn btn-sm" onclick="applyPreset('eksklusif')">Guna Eksklusif KL</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: PLANNER -->
+    <div id="viewPlanner">
+      <div class="toolbar">
+        <div class="filters">
+          <input id="searchBox" class="input search-input" type="text" placeholder="Cari item, kategori atau vendor..." oninput="render()" />
+          <select id="filterPhase" class="select" onchange="render()">
+            <option value="">Semua Fasa</option>
+          </select>
+          <select id="filterParty" class="select" onchange="render()">
+            <option value="">Semua Pihak</option>
+            <option value="Lelaki">Lelaki</option>
+            <option value="Perempuan">Perempuan</option>
+            <option value="Kongsi">Kongsi</option>
+            <option value="Perempuan/Kongsi">Perempuan/Kongsi</option>
+            <option value="Lelaki/Kongsi">Lelaki/Kongsi</option>
+          </select>
+          <select id="filterStatus" class="select" onchange="render()">
+            <option value="">Semua Status</option>
+            <option value="Belum">Belum</option>
+            <option value="Dalam Proses">Dalam Proses</option>
+            <option value="Deposit">Deposit</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Skip">Tidak Perlu</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <label class="toggle-label" title="Masukkan Wang Hantaran, Bertandang, Honeymoon & Rumah Baru dalam kad jumlah besar di atas">
+            <input type="checkbox" id="includeSeparate" onchange="toggleIncludeSeparate()" />
+            Sertakan Kos Berasingan
+          </label>
+          <button class="btn btn-sm" onclick="toggleAllPhases(false)">Buka Semua</button>
+          <button class="btn btn-sm" onclick="toggleAllPhases(true)">Tutup Semua</button>
+          <button class="btn btn-primary" onclick="openAddModal()">+ Tambah Item</button>
+        </div>
+      </div>
+
+      <div id="phasesContainer"></div>
+    </div>
+
+    <!-- TAB 2: SUMMARY & GUIDE -->
+    <div id="viewSummary" class="hidden">
+      <div class="summary-grid">
+        <div class="card">
+          <h2>Aliran Tunai Mengikut Fasa</h2>
+          <div class="table-wrap">
+            <table class="mini-table" id="phaseSummaryTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pecahan Mengikut Pihak Tanggung</h2>
+          <p style="margin:0 0 14px; font-size:0.82rem; color:var(--muted);">
+            Berdasarkan jumlah efektif setiap item (Kos Sebenar jika diisi, atau Bajet Pilihan). Item berstatus <em>Tidak Perlu</em> dikecualikan.
+          </p>
+          <div id="partyBreakdown"></div>
+        </div>
+
+        <div class="card">
+          <h2>Prosedur Nikah JAWI (KL) &harr; Pengantin Sarawak</h2>
+          <ul class="guide-list">
+            <li><strong>Senario 1 — Bermastautin di KL (&ge; 90 hari / bekerja di KL):</strong> Mohon terus di <strong>SPPIM (www.sppim.gov.my)</strong> bawah JAWI KL. Wajib sertakan <em>Surat Pengesahan Bermastautin KL</em> + bil utiliti atau perjanjian sewa rumah.</li>
+            <li><strong>Senario 2 — Masih menetap di Sarawak:</strong> Mohon <strong>Surat Kebenaran Berkahwin Luar Negeri</strong> di <strong>JAIS Sarawak</strong> dahulu, kemudian serah ke <strong>JAWI KL</strong> untuk kebenaran akad nikah di KL.</li>
+            <li><strong>Pengantin Lelaki (jika IC luar KL):</strong> Lelaki wajib mohon kebenaran luar negeri/daerah di negerinya dahulu sebelum serah kepada pengantin perempuan.</li>
+            <li><strong>Wali dari Sarawak:</strong> Bapa perlu hadir bawa IC asal, salinan sijil nikah ibu bapa &amp; surat beranak pengantin perempuan. Jika tidak dapat hadir, uruskan <strong>Surat Wakalah Wali</strong> di JAIS Sarawak lebih awal.</li>
+            <li><strong>Ujian HIV &amp; Permohonan:</strong> Ujian HIV di Klinik Kesihatan Kerajaan (RM1 via MySejahtera) <strong>sah 6 bulan sahaja</strong>. Mohon SPPIM dalam tempoh <strong>90 hari sebelum tarikh nikah</strong>.</li>
+            <li><strong>Mas Kahwin:</strong> Kadar minimum WP KL (JAWI) ialah <strong>RM80</strong>, adat Sarawak <strong>RM120</strong>. Cadangan: genapkan sekurang-kurangnya RM120 atau RM300.</li>
+          </ul>
+          <div class="callout">
+            <strong>Tip Logistik Sarawak &rarr; KL:</strong> Tempah tiket penerbangan 6&ndash;9 bulan awal, tiba sekurang-kurangnya <strong>2 hari sebelum akad nikah</strong> (elak risiko <em>flight delay</em>), dan gubah dulang hantaran di KL supaya tidak rosak dalam bagasi.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Senarai Semak Pantas Hari Akad Nikah &amp; Caj KL</h2>
+          <ul class="guide-list">
+            <li><strong>Beg Wajib Akad Nikah:</strong> IC asal pengantin L &amp; P, Wali &amp; 2 Saksi; Surat Kebenaran Nikah JAWI; Wang Mas Kahwin + bekas; Cincin Nikah (bukan emas utk lelaki) &amp; Batal Air Sembahyang; Dulang Hantaran; Sampul saguhati Tok Kadi &amp; Saksi.</li>
+            <li><strong>Emergency Kit Pengantin:</strong> Pin tudung, jarum benang, gunting kecil, plaster kasut, tisu basah, <em>oil blotting paper</em>, panadol, minyak angin, kipas mini, <em>powerbank</em>, air mineral, snek &amp; payung.</li>
+            <li><strong>Caj Tersembunyi KL/Selangor:</strong> Semak <strong>SST 8%</strong>, deposit kebersihan/keselamatan dewan (RM500&ndash;RM1,500), caj <em>overtime</em> dewan (RM500&ndash;RM1,000/jam), caj parkir/<em>loading</em> vendor, caj <em>early call</em> MUA (5&ndash;6 pagi), &amp; makanan kru vendor.</li>
+            <li><strong>Pakej Dewan All-In KL (500 pax):</strong> Biasanya sekitar <strong>RM18,000&ndash;RM35,000</strong> (dewan + katering + pelamin + PA/Emcee + kek) &mdash; boleh jimat 15%&ndash;25% berbanding tempah ala carte.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Item Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>Tambah Item Baharu</h3>
+      <form id="addForm" onsubmit="saveNewItem(event)">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Nama Item *</label>
+            <input id="newItemName" class="input" required placeholder="Contoh: Sewa Kereta Pengantin / Photobooth 360" />
+          </div>
+          <div class="form-group">
+            <label>Fasa *</label>
+            <select id="newItemPhase" class="select"></select>
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <input id="newItemCat" class="input" placeholder="Contoh: Venue & Katering" value="Lain-lain" />
+          </div>
+          <div class="form-group">
+            <label>Pihak Tanggung</label>
+            <select id="newItemParty" class="select">
+              <option value="Kongsi">Kongsi</option>
+              <option value="Perempuan">Perempuan</option>
+              <option value="Lelaki">Lelaki</option>
+              <option value="Perempuan/Kongsi">Perempuan/Kongsi</option>
+              <option value="Lelaki/Kongsi">Lelaki/Kongsi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bajet Pilihan (RM)</label>
+            <input id="newItemBudget" class="input" type="number" min="0" step="1" value="0" />
+          </div>
+          <div class="form-group full">
+            <label>Vendor / Catatan</label>
+            <input id="newItemNote" class="input" placeholder="Nama vendor, no. telefon atau nota ringkas" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" onclick="closeAddModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "kahwin_kl_sarawak_planner_v1";
+
+    const PHASES = [
+      { id: "Fasa 1: Perancangan & Merisik", tempoh: "12+ Bulan Sebelum", isSeparate: false },
+      { id: "Fasa 2: Vendor Utama & Kursus", tempoh: "9-12 Bulan Sebelum", isSeparate: false },
+      { id: "Fasa 3: Pelamin Baju MUA & Flight", tempoh: "6-9 Bulan Sebelum", isSeparate: false },
+      { id: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", isSeparate: false },
+      { id: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", isSeparate: false },
+      { id: "Fasa 6: Minggu Terakhir & Majlis", tempoh: "1-7 Hari Sebelum", isSeparate: false },
+      { id: "Fasa 7: Selepas Majlis", tempoh: "1 Hari - 1 Bulan Selepas", isSeparate: false },
+      { id: "Tambahan & Kecemasan", tempoh: "Buffer 10% & Kos Berasingan", isSeparate: true }
+    ];
+
+    // Exact items from bajet-kahwin-kl-selangor-by-phase.csv
+    const DEFAULT_ITEMS = [
+      { id: 1, fasa: "Fasa 1: Perancangan & Merisik", tempoh: "12+ Bulan Sebelum", kategori: "Perancangan", item: "Perbincangan Keluarga + Cincin Merisik/Tunang (Pilihan)", pihak: "Lelaki/Kongsi", status: "Belum", jimat: 0, standard: 0, eksklusif: 0, bajet: 0, sebenar: "", deposit: "", catatan: "Isi jika ada majlis bertunang (anggaran cincin RM600-RM3500)" },
+
+      { id: 2, fasa: "Fasa 2: Vendor Utama & Kursus", tempoh: "9-12 Bulan Sebelum", kategori: "Rasmi & Agama", item: "Kursus Pra-Perkahwinan (2 orang)", pihak: "Kongsi", status: "Belum", jimat: 200, standard: 240, eksklusif: 240, bajet: 240, sebenar: "", deposit: "", catatan: "Rate KL/Selangor RM100-RM120/org (sah seumur hidup)" },
+      { id: 3, fasa: "Fasa 2: Vendor Utama & Kursus", tempoh: "9-12 Bulan Sebelum", kategori: "Venue & Katering", item: "Sewa Dewan / Event Space KL-Selangor", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 2000, standard: 5500, eksklusif: 15000, bajet: 5500, sebenar: "", deposit: "", catatan: "DBKL/PBT RM1.2k-3k; Event Space RM4k-8k; Hotel RM12k+" },
+      { id: 4, fasa: "Fasa 2: Vendor Utama & Kursus", tempoh: "9-12 Bulan Sebelum", kategori: "Venue & Katering", item: "Katering Tetamu (Rate KL/Selangor)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 6000, standard: 15000, eksklusif: 40000, bajet: 15000, sebenar: "", deposit: "", catatan: "300 pax @RM20 / 500 pax @RM30 / 800 pax @RM50+" },
+      { id: 5, fasa: "Fasa 2: Vendor Utama & Kursus", tempoh: "9-12 Bulan Sebelum", kategori: "Foto & Video", item: "Jurugambar (OP) - Nikah Sanding & Outdoor KL", pihak: "Kongsi", status: "Belum", jimat: 1300, standard: 2500, eksklusif: 5000, bajet: 2500, sebenar: "", deposit: "", catatan: "Termasuk outdoor & album" },
+      { id: 6, fasa: "Fasa 2: Vendor Utama & Kursus", tempoh: "9-12 Bulan Sebelum", kategori: "Foto & Video", item: "Juruvideo (OV) - Highlight / Full Day KL", pihak: "Kongsi", status: "Belum", jimat: 0, standard: 1800, eksklusif: 4500, bajet: 1800, sebenar: "", deposit: "", catatan: "Pilihan" },
+
+      { id: 7, fasa: "Fasa 3: Pelamin Baju MUA & Flight", tempoh: "6-9 Bulan Sebelum", kategori: "Venue & Katering", item: "Pelamin Nikah & Sanding + Dekorasi (KL)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 1800, standard: 4000, eksklusif: 12000, bajet: 4000, sebenar: "", deposit: "", catatan: "Sering termasuk dalam Pakej Dewan All-In KL (RM18k-35k)" },
+      { id: 8, fasa: "Fasa 3: Pelamin Baju MUA & Flight", tempoh: "6-9 Bulan Sebelum", kategori: "Busana & MUA", item: "Baju Nikah (Lelaki & Perempuan)", pihak: "Kongsi", status: "Belum", jimat: 500, standard: 1200, eksklusif: 3000, bajet: 1200, sebenar: "", deposit: "", catatan: "Sewa / Ready-to-wear vs Tempah khas" },
+      { id: 9, fasa: "Fasa 3: Pelamin Baju MUA & Flight", tempoh: "6-9 Bulan Sebelum", kategori: "Busana & MUA", item: "Baju Sanding (Lelaki & Perempuan)", pihak: "Kongsi", status: "Belum", jimat: 800, standard: 1800, eksklusif: 5000, bajet: 1800, sebenar: "", deposit: "", catatan: "Sewa bridal vs Songket/Keringkam Sarawak custom" },
+      { id: 10, fasa: "Fasa 3: Pelamin Baju MUA & Flight", tempoh: "6-9 Bulan Sebelum", kategori: "Busana & MUA", item: "Jurusolek / MUA KL (Nikah + Sanding)", pihak: "Perempuan", status: "Belum", jimat: 700, standard: 1400, eksklusif: 3000, bajet: 1400, sebenar: "", deposit: "", catatan: "Termasuk caj early call & transport/parkir KL" },
+      { id: 11, fasa: "Fasa 3: Pelamin Baju MUA & Flight", tempoh: "6-9 Bulan Sebelum", kategori: "Logistik Sarawak->KL", item: "Tiket Penerbangan Pergi-Balik Sarawak <-> KLIA", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 1600, standard: 3200, eksklusif: 7500, bajet: 3200, sebenar: "", deposit: "", catatan: "Beli awal promo! Jimat 4-5 org; Std 6-8 org; Eks 10-15 org" },
+
+      { id: 12, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Logistik Sarawak->KL", item: "Penginapan Keluarga Sarawak di KL (3-4 malam)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 800, standard: 1800, eksklusif: 5000, bajet: 1800, sebenar: "", deposit: "", catatan: "Homestay / Serviced Apt / Hotel dekat dewan KL" },
+      { id: 13, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Logistik Sarawak->KL", item: "Sewa MPV / Van + Airport Transfer KLIA + Minyak/Tol", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 500, standard: 1200, eksklusif: 3000, bajet: 1200, sebenar: "", deposit: "", catatan: "Pergerakan wali & keluarga di KL" },
+      { id: 14, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Logistik Sarawak->KL", item: "Bagasi Tambahan / Kargo (Baju Hantaran Kek Lapis)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 200, standard: 400, eksklusif: 800, bajet: 400, sebenar: "", deposit: "", catatan: "Add-on checked baggage awal online" },
+      { id: 15, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Barang Kemas & Hantaran", item: "Cincin Nikah Lelaki (Perak/Palladium/Platinum)", pihak: "Perempuan", status: "Belum", jimat: 200, standard: 500, eksklusif: 1500, bajet: 500, sebenar: "", deposit: "", catatan: "Bukan emas bagi lelaki Islam" },
+      { id: 16, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Barang Kemas & Hantaran", item: "Barang Kemas Batal Air Sembahyang (Emas)", pihak: "Lelaki", status: "Belum", jimat: 1500, standard: 3000, eksklusif: 6500, bajet: 3000, sebenar: "", deposit: "", catatan: "Cincin / Gelang / Rantai emas" },
+      { id: 17, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Barang Kemas & Hantaran", item: "Barang Hantaran Lelaki -> Perempuan (5 dulang)", pihak: "Lelaki", status: "Belum", jimat: 1200, standard: 2500, eksklusif: 5000, bajet: 2500, sebenar: "", deposit: "", catatan: "Beli waktu promosi untuk jimat" },
+      { id: 18, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Barang Kemas & Hantaran", item: "Barang Hantaran Perempuan -> Lelaki (7 dulang)", pihak: "Perempuan", status: "Belum", jimat: 1200, standard: 2500, eksklusif: 5000, bajet: 2500, sebenar: "", deposit: "", catatan: "Gubah di KL supaya elak rosak dalam flight" },
+      { id: 19, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Busana & MUA", item: "Aksesori Pengantin (Kasut Veil Tudung Sampin Tanjak)", pihak: "Kongsi", status: "Belum", jimat: 300, standard: 700, eksklusif: 1800, bajet: 700, sebenar: "", deposit: "", catatan: "Semak apa yang sudah termasuk dalam pakej bridal" },
+      { id: 20, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Keluarga & Pengurusan", item: "Baju Sedondon Keluarga & Pengapit", pihak: "Kongsi", status: "Belum", jimat: 600, standard: 1500, eksklusif: 3500, bajet: 1500, sebenar: "", deposit: "", catatan: "Hantar kain awal ke Sarawak jika jahit di sana" },
+      { id: 21, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Hiburan & Pengurusan", item: "PA System DJ & Emcee (KL)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 500, standard: 1000, eksklusif: 2500, bajet: 1000, sebenar: "", deposit: "", catatan: "Selalunya percuma dalam pakej dewan" },
+      { id: 22, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Hiburan & Pengurusan", item: "Kompang / Selawat / Silat / Pembaca Doa", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 150, standard: 600, eksklusif: 1500, bajet: 600, sebenar: "", deposit: "", catatan: "Pilihan" },
+      { id: 23, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Hiburan & Pengurusan", item: "Photobooth / Corner Makanan Tambahan", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 0, standard: 1000, eksklusif: 4000, bajet: 1000, sebenar: "", deposit: "", catatan: "Cendol / Kopi / Kambing golek (pilihan)" },
+      { id: 24, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Jemputan & Doorgift", item: "Kad Kahwin (Digital + Fizikal) & Bunting", pihak: "Kongsi", status: "Belum", jimat: 120, standard: 400, eksklusif: 1000, bajet: 400, sebenar: "", deposit: "", catatan: "E-invite + cetakan terhad VIP + signage" },
+      { id: 25, fasa: "Fasa 4: Hantaran Kemas & Logistik KL", tempoh: "3-6 Bulan Sebelum", kategori: "Jemputan & Doorgift", item: "Doorgift Tetamu & VIP (cth Kek Lapis Sarawak)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 500, standard: 1500, eksklusif: 4000, bajet: 1500, sebenar: "", deposit: "", catatan: "RM1.50 - RM4.00 seunit ikut pax" },
+
+      { id: 26, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Rasmi & Agama", item: "Ujian Saringan HIV (2 orang)", pihak: "Kongsi", status: "Belum", jimat: 2, standard: 2, eksklusif: 160, bajet: 2, sebenar: "", deposit: "", catatan: "RM1 di KK Kerajaan KL via MySejahtera (sah 6 bulan)" },
+      { id: 27, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Rasmi & Agama", item: "Yuran Proses / Daftar Nikah (JAWI / Luar Negeri)", pihak: "Kongsi", status: "Belum", jimat: 30, standard: 50, eksklusif: 80, bajet: 50, sebenar: "", deposit: "", catatan: "SPPIM JAWI + dokumen mastautin KL / kebenaran JAIS Sarawak" },
+      { id: 28, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Rasmi & Agama", item: "Sewa Masjid / Sumbangan Surau KL (Nikah)", pihak: "Kongsi", status: "Belum", jimat: 150, standard: 400, eksklusif: 800, bajet: 400, sebenar: "", deposit: "", catatan: "Jika akad nikah dijalankan di masjid/surau KL" },
+      { id: 29, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Venue & Katering", item: "Jamuan Ringan Majlis Akad Nikah", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 700, standard: 1500, eksklusif: 3500, bajet: 1500, sebenar: "", deposit: "", catatan: "50-100 pax rate KL" },
+      { id: 30, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Barang Kemas & Hantaran", item: "Sewa Dulang & Gubahan + Sirih Junjung (KL)", pihak: "Kongsi", status: "Belum", jimat: 350, standard: 850, eksklusif: 2000, bajet: 850, sebenar: "", deposit: "", catatan: "DIY vs Artificial vs Fresh flower" },
+      { id: 31, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Hiburan & Pengurusan", item: "Kek Kahwin (2-3 tingkat)", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 200, standard: 400, eksklusif: 1000, bajet: 400, sebenar: "", deposit: "", catatan: "Selalunya termasuk dalam pakej katering" },
+      { id: 32, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Busana & MUA", item: "Inai Pengantin (Henna - KL)", pihak: "Perempuan", status: "Belum", jimat: 120, standard: 250, eksklusif: 550, bajet: 250, sebenar: "", deposit: "", catatan: "Buat 1-2 malam sebelum akad nikah" },
+      { id: 33, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Busana & MUA", item: "Penjagaan Diri (Spa / Facial / Gunting Rambut)", pihak: "Kongsi", status: "Belum", jimat: 180, standard: 450, eksklusif: 1200, bajet: 450, sebenar: "", deposit: "", catatan: "Elak rawatan muka keras dalam 2 minggu terakhir" },
+      { id: 34, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Hiburan & Pengurusan", item: "RELA / Trafik & Caj Parkir VIP/Vendor KL", pihak: "Perempuan/Kongsi", status: "Belum", jimat: 200, standard: 500, eksklusif: 1500, bajet: 500, sebenar: "", deposit: "", catatan: "Penting untuk dewan kawasan sibuk di KL" },
+      { id: 35, fasa: "Fasa 5: Urusan JAWI/HIV & Akhir", tempoh: "1-3 Bulan Sebelum", kategori: "Rasmi & Agama", item: "Mas Kahwin (WP KL min RM80 / Sarawak RM120)", pihak: "Lelaki", status: "Belum", jimat: 120, standard: 300, eksklusif: 1000, bajet: 300, sebenar: "", deposit: "", catatan: "Cadangan min RM120 (hormati adat Sarawak & melebihi min JAWI)" },
+
+      { id: 36, fasa: "Fasa 6: Minggu Terakhir & Majlis", tempoh: "1-7 Hari Sebelum", kategori: "Rasmi & Agama", item: "Saguhati Tok Kadi & Saksi (2 org - KL)", pihak: "Lelaki/Kongsi", status: "Belum", jimat: 200, standard: 300, eksklusif: 500, bajet: 300, sebenar: "", deposit: "", catatan: "Sediakan dalam sampul tunai berlabel (+ baki bayaran vendor)" },
+
+      { id: 37, fasa: "Fasa 7: Selepas Majlis", tempoh: "1 Hari - 1 Bulan Selepas", kategori: "Rasmi & Agama", item: "Kad Nikah Pintar JAWI (Sepasang)", pihak: "Kongsi", status: "Belum", jimat: 50, standard: 60, eksklusif: 60, bajet: 60, sebenar: "", deposit: "", catatan: "Mohon di JAWI selepas nikah" },
+
+      { id: 38, fasa: "Tambahan & Kecemasan", tempoh: "Sepanjang Masa", kategori: "Buffer & Kos Berasingan", item: "Dana Kecemasan / Buffer (10% termasuk SST/Overtime)", pihak: "Kongsi", status: "Belum", jimat: 2497, standard: 6030, eksklusif: 15269, bajet: 6030, sebenar: "", deposit: "", catatan: "Untuk SST 8% / overtime / caj tersembunyi KL", isBuffer: true, autoBuffer: true },
+      { id: 39, fasa: "Tambahan & Kecemasan", tempoh: "Mengikut Persetujuan", kategori: "Kos Berasingan", item: "Wang Hantaran (Adat - Tidak Wajib)", pihak: "Lelaki", status: "Belum", jimat: 8000, standard: 12000, eksklusif: 20000, bajet: 12000, sebenar: "", deposit: "", catatan: "Mengikut persetujuan kedua-dua keluarga", isSeparateCost: true },
+      { id: 40, fasa: "Tambahan & Kecemasan", tempoh: "6-9 Bulan Sebelum", kategori: "Kos Berasingan", item: "Majlis Bertandang (Pihak Lelaki)", pihak: "Lelaki", status: "Belum", jimat: 10000, standard: 18000, eksklusif: 35000, bajet: 18000, sebenar: "", deposit: "", catatan: "Skala mengikut kemampuan pihak lelaki", isSeparateCost: true },
+      { id: 41, fasa: "Tambahan & Kecemasan", tempoh: "Sebelum/Selepas Majlis", kategori: "Kos Berasingan", item: "Majlis Doa Selamat Ringkas di Sarawak (Pilihan)", pihak: "Perempuan", status: "Belum", jimat: 2000, standard: 3500, eksklusif: 6000, bajet: 3500, sebenar: "", deposit: "", catatan: "Untuk saudara-mara di Sarawak yang tidak dapat ke KL", isSeparateCost: true },
+      { id: 42, fasa: "Tambahan & Kecemasan", tempoh: "Selepas Majlis", kategori: "Kos Berasingan", item: "Bulan Madu (Honeymoon)", pihak: "Kongsi", status: "Belum", jimat: 2000, standard: 5000, eksklusif: 10000, bajet: 5000, sebenar: "", deposit: "", catatan: "Pilihan", isSeparateCost: true },
+      { id: 43, fasa: "Tambahan & Kecemasan", tempoh: "Selepas Majlis", kategori: "Kos Berasingan", item: "Bajet Mulakan Hidup Baru di KL/Selangor", pihak: "Kongsi", status: "Belum", jimat: 6000, standard: 12000, eksklusif: 18000, bajet: 12000, sebenar: "", deposit: "", catatan: "Deposit rumah sewa KL (2+1+utiliti) & perabot asas", isSeparateCost: true }
+    ];
+
+    let state = {
+      coupleName: "",
+      weddingDate: "",
+      includeSeparate: false,
+      collapsedPhases: {},
+      items: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length) {
+            state = Object.assign(state, parsed);
+            return;
+          }
+        }
+      } catch (e) {}
+      state.items = DEFAULT_ITEMS.map(x => ({ ...x }));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById("saveText");
+        if (el) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          el.textContent = `Disimpan (${hh}:${mm})`;
+        }
+      } catch (e) {}
+    }
+
+    function num(v) {
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function fmtRM(v) {
+      const n = Math.round(num(v));
+      const neg = n < 0 ? "-" : "";
+      return `${neg}RM ${Math.abs(n).toLocaleString("en-MY")}`;
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Core formula engine (matches spreadsheet formulas)
+    function recalcAutoBuffer() {
+      const coreBudget = state.items
+        .filter(it => !it.isBuffer && !it.isSeparateCost && it.status !== "Skip")
+        .reduce((s, it) => s + num(it.bajet), 0);
+
+      const coreEffective = state.items
+        .filter(it => !it.isBuffer && !it.isSeparateCost && it.status !== "Skip")
+        .reduce((s, it) => s + getEffectiveCost(it), 0);
+
+      const buf = state.items.find(it => it.isBuffer);
+      if (buf && buf.autoBuffer) {
+        buf.bajet = Math.round(coreBudget * 0.10);
+        buf._suggestedActual = Math.round(coreEffective * 0.10);
+      }
+    }
+
+    function hasActual(it) {
+      return it.sebenar !== "" && it.sebenar !== null && it.sebenar !== undefined && !isNaN(parseFloat(it.sebenar));
+    }
+
+    function getEffectiveCost(it) {
+      if (it.status === "Skip") return 0;
+      return hasActual(it) ? num(it.sebenar) : num(it.bajet);
+    }
+
+    function getBalance(it) {
+      if (it.status === "Skip") return 0;
+      return num(it.sebenar) - num(it.deposit);
+    }
+
+    function statusClass(st) {
+      if (st === "Dalam Proses") return "st-Proses";
+      if (st === "Deposit") return "st-Deposit";
+      if (st === "Selesai") return "st-Selesai";
+      if (st === "Skip") return "st-Skip";
+      return "st-Belum";
+    }
+
+    function initControls() {
+      const filterPhase = document.getElementById("filterPhase");
+      const newItemPhase = document.getElementById("newItemPhase");
+      PHASES.forEach(p => {
+        const opt1 = document.createElement("option");
+        opt1.value = p.id;
+        opt1.textContent = p.id;
+        filterPhase.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = p.id;
+        opt2.textContent = p.id;
+        newItemPhase.appendChild(opt2);
+      });
+
+      const nameEl = document.getElementById("coupleName");
+      const dateEl = document.getElementById("weddingDate");
+      const sepEl = document.getElementById("includeSeparate");
+
+      nameEl.value = state.coupleName || "";
+      dateEl.value = state.weddingDate || "";
+      sepEl.checked = !!state.includeSeparate;
+
+      nameEl.addEventListener("input", () => {
+        state.coupleName = nameEl.value;
+        saveState();
+      });
+
+      dateEl.addEventListener("change", () => {
+        state.weddingDate = dateEl.value;
+        updateCountdown();
+        saveState();
+      });
+
+      updateCountdown();
+    }
+
+    function updateCountdown() {
+      const badge = document.getElementById("countdownBadge");
+      if (!state.weddingDate) {
+        badge.classList.add("hidden");
+        return;
+      }
+      const target = new Date(state.weddingDate + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      badge.classList.remove("hidden");
+      if (diff > 0) badge.textContent = `${diff} hari lagi`;
+      else if (diff === 0) badge.textContent = "Hari Majlis! Tahniah!";
+      else badge.textContent = `${Math.abs(diff)} hari berlalu`;
+    }
+
+    function renderKPIs() {
+      recalcAutoBuffer();
+
+      const activeItems = state.items.filter(it => it.status !== "Skip");
+      const mainItems = activeItems.filter(it => !it.isSeparateCost);
+      const sepItems = activeItems.filter(it => it.isSeparateCost);
+
+      const scope = state.includeSeparate ? activeItems : mainItems;
+
+      const totalBudget = scope.reduce((s, it) => s + num(it.bajet), 0);
+      const sepBudget = sepItems.reduce((s, it) => s + num(it.bajet), 0);
+      const totalActualRecorded = scope.reduce((s, it) => s + num(it.sebenar), 0);
+      const budgetForRecorded = scope.filter(hasActual).reduce((s, it) => s + num(it.bajet), 0);
+      const totalDeposit = scope.reduce((s, it) => s + num(it.deposit), 0);
+      const totalBalance = totalActualRecorded - totalDeposit;
+
+      const doneCount = scope.filter(it => it.status === "Selesai").length;
+      const pctDone = scope.length ? Math.round((doneCount / scope.length) * 100) : 0;
+      const pctPaid = totalActualRecorded > 0 ? Math.min(100, Math.round((totalDeposit / totalActualRecorded) * 100)) : 0;
+
+      document.getElementById("kpiBudget").textContent = fmtRM(totalBudget);
+      document.getElementById("kpiBudgetSub").textContent = state.includeSeparate
+        ? `Termasuk kos berasingan (${fmtRM(sepBudget)})`
+        : `Kos berasingan tidak termasuk: ${fmtRM(sepBudget)}`;
+
+      document.getElementById("kpiActual").textContent = fmtRM(totalActualRecorded);
+      const varEl = document.getElementById("kpiVariance");
+      const recordedCount = scope.filter(hasActual).length;
+      if (recordedCount === 0) {
+        varEl.textContent = "Belum ada kos sebenar diisi";
+        varEl.style.color = "var(--muted)";
+      } else {
+        const diff = budgetForRecorded - totalActualRecorded;
+        if (diff >= 0) {
+          varEl.textContent = `Jimat ${fmtRM(diff)} (${recordedCount} item direkod)`;
+          varEl.style.color = "var(--success)";
+        } else {
+          varEl.textContent = `Terlebih ${fmtRM(Math.abs(diff))} (${recordedCount} item)`;
+          varEl.style.color = "var(--danger)";
+        }
+      }
+
+      document.getElementById("kpiDeposit").textContent = fmtRM(totalDeposit);
+      document.getElementById("kpiDepositPct").textContent = `${pctPaid}% daripada Kos Sebenar (${fmtRM(totalActualRecorded)})`;
+
+      document.getElementById("kpiBalance").textContent = fmtRM(totalBalance);
+      const balCard = document.getElementById("kpiBalanceCard");
+      balCard.classList.toggle("paid", totalBalance <= 0 && totalActualRecorded > 0);
+
+      document.getElementById("kpiProgress").textContent = `${pctDone}%`;
+      document.getElementById("kpiProgressSub").textContent = `${doneCount} daripada ${scope.length} item selesai`;
+      document.getElementById("kpiProgressBar").style.width = `${pctDone}%`;
+    }
+
+    function render() {
+      recalcAutoBuffer();
+      renderKPIs();
+
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const fPhase = document.getElementById("filterPhase").value;
+      const fParty = document.getElementById("filterParty").value;
+      const fStatus = document.getElementById("filterStatus").value;
+
+      const container = document.getElementById("phasesContainer");
+      container.innerHTML = "";
+
+      PHASES.forEach(phase => {
+        if (fPhase && phase.id !== fPhase) return;
+
+        const phaseItemsAll = state.items.filter(it => it.fasa === phase.id);
+        const filtered = phaseItemsAll.filter(it => {
+          if (fParty && it.pihak !== fParty) return false;
+          if (fStatus && it.status !== fStatus) return false;
+          if (q) {
+            const hay = `${it.item} ${it.kategori} ${it.catatan} ${it.pihak}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if ((q || fParty || fStatus) && filtered.length === 0) return;
+
+        const activePhase = phaseItemsAll.filter(it => it.status !== "Skip");
+        const pBudget = activePhase.reduce((s, it) => s + num(it.bajet), 0);
+        const pActual = activePhase.reduce((s, it) => s + num(it.sebenar), 0);
+        const pDeposit = activePhase.reduce((s, it) => s + num(it.deposit), 0);
+        const pBalance = pActual - pDeposit;
+        const pDone = activePhase.filter(it => it.status === "Selesai").length;
+
+        const isCollapsed = !!state.collapsedPhases[phase.id];
+
+        const card = document.createElement("section");
+        card.className = `phase-card ${isCollapsed ? "collapsed" : ""} ${phase.isSeparate ? "separate-card" : ""}`;
+
+        card.innerHTML = `
+          <div class="phase-header" onclick="togglePhase('${esc(phase.id)}')">
+            <div class="phase-left">
+              <span class="chevron">&#9662;</span>
+              <div>
+                <div class="phase-title">${esc(phase.id)}</div>
+                <div class="phase-meta">
+                  <span class="time-badge">${esc(phase.tempoh)}</span>
+                  <span>${pDone}/${activePhase.length} selesai</span>
+                </div>
+              </div>
+            </div>
+            <div class="phase-totals">
+              <div class="pt-box"><span>Bajet Pilihan</span><strong>${fmtRM(pBudget)}</strong></div>
+              <div class="pt-box"><span>Kos Sebenar</span><strong>${fmtRM(pActual)}</strong></div>
+              <div class="pt-box"><span>Deposit</span><strong>${fmtRM(pDeposit)}</strong></div>
+              <div class="pt-box baki ${pBalance <= 0 ? "zero" : ""}"><span>Baki Fasa</span><strong>${fmtRM(pBalance)}</strong></div>
+            </div>
+          </div>
+          <div class="phase-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="check-cell">Siap</th>
+                    <th>Item &amp; Kategori</th>
+                    <th>Pihak</th>
+                    <th>Status</th>
+                    <th>Rujukan Rate KL (Klik untuk pilih)</th>
+                    <th class="num">Bajet Pilihan (RM)</th>
+                    <th class="num">Kos Sebenar (RM)</th>
+                    <th class="num">Deposit (RM)</th>
+                    <th class="num">Baki (RM)</th>
+                    <th>Vendor / Catatan</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(it => renderRow(it)).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="phase-footer">
+              <span style="font-size:0.78rem; color:var(--muted);">
+                ${phase.isSeparate
+                  ? "Nota: Dana Kecemasan (10%) dikira automatik daripada jumlah Fasa 1&ndash;7. Kos berasingan boleh dihidupkan dalam jumlah besar di bar atas."
+                  : "Tip: Klik mana-mana cip harga Jimat / Std / Eks untuk terus menyalin ke kolum Bajet Pilihan."}
+              </span>
+              <button class="btn btn-sm" onclick="openAddModal('${esc(phase.id)}')">+ Tambah item dalam fasa ini</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (!container.children.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; padding:32px; color:var(--muted);">Tiada item sepadan dengan carian atau tapisan anda.</div>`;
+      }
+
+      renderSummaryTab();
+    }
+
+    function renderRow(it) {
+      const bal = getBalance(it);
+      const hasEntry = hasActual(it) || num(it.deposit) > 0;
+      const rowCls = it.status === "Selesai" ? "is-done" : (it.status === "Skip" ? "is-skip" : "");
+      const balCls = (it.status === "Skip" || !hasEntry) ? "" : (bal > 0 ? "baki-due" : (bal < 0 ? "baki-over" : "baki-zero"));
+
+      const isJimat = num(it.bajet) === num(it.jimat) && num(it.jimat) > 0;
+      const isStd = num(it.bajet) === num(it.standard) && num(it.standard) > 0;
+      const isEks = num(it.bajet) === num(it.eksklusif) && num(it.eksklusif) > 0;
+
+      const bufferBadge = it.isBuffer
+        ? `<label class="auto-buffer-pill" title="Kira automatik 10% daripada jumlah Fasa 1 hingga 7">
+             <input type="checkbox" ${it.autoBuffer ? "checked" : ""} onchange="toggleAutoBuffer(${it.id}, this.checked)" />
+             Auto 10%
+           </label>`
+        : "";
+
+      return `
+        <tr class="${rowCls}" data-id="${it.id}">
+          <td class="check-cell">
+            <button class="check-btn ${it.status === "Selesai" ? "checked" : ""}" onclick="toggleCheck(${it.id})" title="Tanda Selesai / Belum">
+              ${it.status === "Selesai" ? "&#10003;" : ""}
+            </button>
+          </td>
+          <td class="item-cell">
+            <input class="item-name-input item-name" value="${esc(it.item)}" onchange="updateField(${it.id}, 'item', this.value)" />
+            <div>
+              <span class="cat-tag">${esc(it.kategori)}</span>
+              ${bufferBadge}
+            </div>
+          </td>
+          <td>
+            <select class="select-inline" onchange="updateField(${it.id}, 'pihak', this.value)">
+              ${["Lelaki", "Perempuan", "Kongsi", "Perempuan/Kongsi", "Lelaki/Kongsi"].map(p =>
+                `<option value="${p}" ${it.pihak === p ? "selected" : ""}>${p}</option>`
+              ).join("")}
+            </select>
+          </td>
+          <td>
+            <select class="status-select ${statusClass(it.status)}" onchange="updateField(${it.id}, 'status', this.value)">
+              <option value="Belum" ${it.status === "Belum" ? "selected" : ""}>Belum</option>
+              <option value="Dalam Proses" ${it.status === "Dalam Proses" ? "selected" : ""}>Dalam Proses</option>
+              <option value="Deposit" ${it.status === "Deposit" ? "selected" : ""}>Deposit</option>
+              <option value="Selesai" ${it.status === "Selesai" ? "selected" : ""}>Selesai</option>
+              <option value="Skip" ${it.status === "Skip" ? "selected" : ""}>Tidak Perlu</option>
+            </select>
+          </td>
+          <td>
+            <div class="ref-rates">
+              <button type="button" class="rate-chip ${isJimat ? "active" : ""}" onclick="pickRate(${it.id}, 'jimat')" title="Klik untuk guna harga Jimat KL">
+                <span>Jimat</span><strong>${num(it.jimat).toLocaleString("en-MY")}</strong>
+              </button>
+              <button type="button" class="rate-chip ${isStd ? "active" : ""}" onclick="pickRate(${it.id}, 'standard')" title="Klik untuk guna harga Standard KL">
+                <span>Std</span><strong>${num(it.standard).toLocaleString("en-MY")}</strong>
+              </button>
+              <button type="button" class="rate-chip ${isEks ? "active" : ""}" onclick="pickRate(${it.id}, 'eksklusif')" title="Klik untuk guna harga Eksklusif KL">
+                <span>Eks</span><strong>${num(it.eksklusif).toLocaleString("en-MY")}</strong>
+              </button>
+            </div>
+          </td>
+          <td class="num">
+            <input class="num-input" type="number" min="0" step="1" value="${it.bajet === "" ? "" : num(it.bajet)}"
+              ${it.isBuffer && it.autoBuffer ? "disabled" : ""}
+              onchange="updateNum(${it.id}, 'bajet', this.value)" />
+          </td>
+          <td class="num">
+            <input class="num-input" type="number" min="0" step="1" placeholder="-" value="${it.sebenar}"
+              onchange="updateNum(${it.id}, 'sebenar', this.value, true)" />
+          </td>
+          <td class="num">
+            <input class="num-input" type="number" min="0" step="1" placeholder="0" value="${it.deposit}"
+              onchange="updateNum(${it.id}, 'deposit', this.value, true)" />
+          </td>
+          <td class="num">
+            <span class="baki-val ${balCls}" ${!hasEntry && it.status !== "Skip" ? 'style="color:var(--muted);"' : ""}>${it.status === "Skip" ? "-" : fmtRM(bal)}</span>
+          </td>
+          <td>
+            <input class="note-input" value="${esc(it.catatan)}" placeholder="Nama vendor / nota..."
+              onchange="updateField(${it.id}, 'catatan', this.value)" />
+          </td>
+          <td>
+            ${it.isBuffer ? "" : `<button class="del-btn" onclick="deleteItem(${it.id})" title="Padam item">&#10005;</button>`}
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderSummaryTab() {
+      const tbl = document.getElementById("phaseSummaryTable");
+      let rows = `
+        <thead>
+          <tr>
+            <th>Fasa</th>
+            <th class="num">Bajet Pilihan</th>
+            <th class="num">Kos Sebenar</th>
+            <th class="num">Deposit</th>
+            <th class="num">Baki</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      let sumBudget = 0, sumActual = 0, sumDep = 0;
+
+      PHASES.forEach(p => {
+        const items = state.items.filter(it => it.fasa === p.id && it.status !== "Skip");
+        if (p.isSeparate) {
+          const bufItems = items.filter(it => it.isBuffer);
+          const sepItems = items.filter(it => !it.isBuffer);
+
+          const bB = bufItems.reduce((s, it) => s + num(it.bajet), 0);
+          const bA = bufItems.reduce((s, it) => s + num(it.sebenar), 0);
+          const bD = bufItems.reduce((s, it) => s + num(it.deposit), 0);
+
+          sumBudget += bB; sumActual += bA; sumDep += bD;
+
+          rows += `
+            <tr>
+              <td><strong>Dana Kecemasan / Buffer (10%)</strong></td>
+              <td class="num">${fmtRM(bB)}</td>
+              <td class="num">${fmtRM(bA)}</td>
+              <td class="num">${fmtRM(bD)}</td>
+              <td class="num">${fmtRM(bA - bD)}</td>
+            </tr>
+            <tr class="total-row">
+              <td>JUMLAH MAJLIS + BUFFER (Fasa 1&ndash;7)</td>
+              <td class="num">${fmtRM(sumBudget)}</td>
+              <td class="num">${fmtRM(sumActual)}</td>
+              <td class="num">${fmtRM(sumDep)}</td>
+              <td class="num">${fmtRM(sumActual - sumDep)}</td>
+            </tr>
+          `;
+
+          const sB = sepItems.reduce((s, it) => s + num(it.bajet), 0);
+          const sA = sepItems.reduce((s, it) => s + num(it.sebenar), 0);
+          const sD = sepItems.reduce((s, it) => s + num(it.deposit), 0);
+
+          rows += `
+            <tr>
+              <td><em>Kos Berasingan (Hantaran, Bertandang, dll.)</em></td>
+              <td class="num">${fmtRM(sB)}</td>
+              <td class="num">${fmtRM(sA)}</td>
+              <td class="num">${fmtRM(sD)}</td>
+              <td class="num">${fmtRM(sA - sD)}</td>
+            </tr>
+            <tr class="total-row" style="background:#fdf6e7;">
+              <td>JUMLAH KESELURUHAN (TERMASUK BERASINGAN)</td>
+              <td class="num">${fmtRM(sumBudget + sB)}</td>
+              <td class="num">${fmtRM(sumActual + sA)}</td>
+              <td class="num">${fmtRM(sumDep + sD)}</td>
+              <td class="num">${fmtRM((sumActual + sA) - (sumDep + sD))}</td>
+            </tr>
+          `;
+        } else {
+          const b = items.reduce((s, it) => s + num(it.bajet), 0);
+          const a = items.reduce((s, it) => s + num(it.sebenar), 0);
+          const d = items.reduce((s, it) => s + num(it.deposit), 0);
+          sumBudget += b; sumActual += a; sumDep += d;
+          rows += `
+            <tr>
+              <td>${esc(p.id)}</td>
+              <td class="num">${fmtRM(b)}</td>
+              <td class="num">${fmtRM(a)}</td>
+              <td class="num">${fmtRM(d)}</td>
+              <td class="num">${fmtRM(a - d)}</td>
+            </tr>
+          `;
+        }
+      });
+
+      rows += "</tbody>";
+      tbl.innerHTML = rows;
+
+      // Party Breakdown
+      const scope = state.items.filter(it => it.status !== "Skip" && (state.includeSeparate || !it.isSeparateCost));
+      const groups = ["Perempuan", "Perempuan/Kongsi", "Kongsi", "Lelaki/Kongsi", "Lelaki"];
+      const total = scope.reduce((s, it) => s + getEffectiveCost(it), 0) || 1;
+      const partyEl = document.getElementById("partyBreakdown");
+
+      partyEl.innerHTML = groups.map(g => {
+        const val = scope.filter(it => it.pihak === g).reduce((s, it) => s + getEffectiveCost(it), 0);
+        const dep = scope.filter(it => it.pihak === g).reduce((s, it) => s + num(it.deposit), 0);
+        const pct = Math.round((val / total) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <strong>${g}</strong>
+              <span><strong>${fmtRM(val)}</strong> (${pct}%) &bull; Dibayar: ${fmtRM(dep)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Mutations
+    function updateField(id, key, value) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      it[key] = value;
+      saveState();
+      render();
+    }
+
+    function updateNum(id, key, value, allowEmpty = false) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      if (allowEmpty && String(value).trim() === "") {
+        it[key] = "";
+      } else {
+        it[key] = Math.max(0, num(value));
+      }
+      // Smart status helper: if deposit > 0 and status is Belum/Deposit, auto-suggest Deposit/Selesai
+      if ((key === "deposit" || key === "sebenar") && num(it.deposit) > 0 && (it.status === "Belum" || it.status === "Deposit")) {
+        const actual = num(it.sebenar);
+        it.status = (actual > 0 && num(it.deposit) >= actual) ? "Selesai" : "Deposit";
+      }
+      saveState();
+      render();
+    }
+
+    function pickRate(id, tier) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      if (it.isBuffer) it.autoBuffer = false;
+      it.bajet = num(it[tier]);
+      saveState();
+      render();
+    }
+
+    function toggleCheck(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      it.status = it.status === "Selesai" ? "Belum" : "Selesai";
+      saveState();
+      render();
+    }
+
+    function toggleAutoBuffer(id, checked) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      it.autoBuffer = checked;
+      saveState();
+      render();
+    }
+
+    function applyPreset(tier) {
+      const label = tier === "jimat" ? "Jimat KL" : (tier === "standard" ? "Standard KL" : "Eksklusif KL");
+      if (!confirm(`Auto-isi semua kolum Bajet Pilihan mengikut kadar ${label}? (Kos Sebenar & Deposit anda tidak akan dipadam)`)) return;
+      state.items.forEach(it => {
+        if (it.isBuffer) {
+          it.autoBuffer = true;
+        } else {
+          it.bajet = num(it[tier]);
+        }
+      });
+      saveState();
+      render();
+      showToast(`Bajet Pilihan dikemas kini ke kadar ${label}`);
+    }
+
+    function togglePhase(phaseId) {
+      state.collapsedPhases[phaseId] = !state.collapsedPhases[phaseId];
+      saveState();
+      render();
+    }
+
+    function toggleAllPhases(collapse) {
+      PHASES.forEach(p => { state.collapsedPhases[p.id] = collapse; });
+      saveState();
+      render();
+    }
+
+    function toggleIncludeSeparate() {
+      state.includeSeparate = document.getElementById("includeSeparate").checked;
+      saveState();
+      render();
+    }
+
+    function switchTab(tab) {
+      document.getElementById("viewPlanner").classList.toggle("hidden", tab !== "planner");
+      document.getElementById("viewSummary").classList.toggle("hidden", tab !== "summary");
+      document.getElementById("tabBtnPlanner").classList.toggle("active", tab === "planner");
+      document.getElementById("tabBtnSummary").classList.toggle("active", tab === "summary");
+    }
+
+    // Add & Delete Item
+    function openAddModal(presetPhase) {
+      document.getElementById("addForm").reset();
+      if (presetPhase) document.getElementById("newItemPhase").value = presetPhase;
+      document.getElementById("addModal").classList.add("open");
+      setTimeout(() => document.getElementById("newItemName").focus(), 50);
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function saveNewItem(e) {
+      e.preventDefault();
+      const phaseId = document.getElementById("newItemPhase").value;
+      const phaseObj = PHASES.find(p => p.id === phaseId) || PHASES[0];
+      const maxId = state.items.reduce((m, x) => Math.max(m, x.id), 0);
+      const bajet = num(document.getElementById("newItemBudget").value);
+
+      state.items.push({
+        id: maxId + 1,
+        fasa: phaseId,
+        tempoh: phaseObj.tempoh,
+        kategori: document.getElementById("newItemCat").value.trim() || "Lain-lain",
+        item: document.getElementById("newItemName").value.trim(),
+        pihak: document.getElementById("newItemParty").value,
+        status: "Belum",
+        jimat: bajet,
+        standard: bajet,
+        eksklusif: bajet,
+        bajet: bajet,
+        sebenar: "",
+        deposit: "",
+        catatan: document.getElementById("newItemNote").value.trim(),
+        isSeparateCost: phaseObj.isSeparate
+      });
+
+      state.collapsedPhases[phaseId] = false;
+      closeAddModal();
+      saveState();
+      render();
+      showToast("Item baharu ditambah!");
+    }
+
+    function deleteItem(id) {
+      const it = state.items.find(x => x.id === id);
+      if (!it) return;
+      if (!confirm(`Padam item "${it.item}"?`)) return;
+      state.items = state.items.filter(x => x.id !== id);
+      saveState();
+      render();
+      showToast("Item dipadam");
+    }
+
+    // Export CSV (Excel friendly with UTF-8 BOM + calculated Baki)
+    function csvEsc(val) {
+      const s = String(val ?? "");
+      if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+      return s;
+    }
+
+    function exportCSV() {
+      recalcAutoBuffer();
+      const headers = [
+        "Fasa", "Tempoh", "Kategori", "Item", "Pihak Tanggung", "Status",
+        "Anggaran Jimat KL (RM)", "Anggaran Standard KL (RM)", "Anggaran Eksklusif KL (RM)",
+        "Bajet Pilihan (RM)", "Kos Sebenar (RM)", "Deposit Dibayar (RM)", "Baki (RM)", "Vendor / Catatan"
+      ];
+      const lines = [headers.map(csvEsc).join(",")];
+      state.items.forEach(it => {
+        lines.push([
+          it.fasa, it.tempoh, it.kategori, it.item, it.pihak, it.status,
+          num(it.jimat), num(it.standard), num(it.eksklusif),
+          num(it.bajet), it.sebenar === "" ? "" : num(it.sebenar),
+          it.deposit === "" ? "" : num(it.deposit),
+          getBalance(it), it.catatan
+        ].map(csvEsc).join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      downloadBlob(blob, "bajet-kahwin-kl-selangor-updated.csv");
+      showToast("Fail CSV berjaya dimuat turun!");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      downloadBlob(blob, "backup-kahwin-planner.json");
+      showToast("Backup JSON disimpan — boleh kongsi dengan pasangan!");
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.items)) throw new Error("Format tidak sah");
+          state = Object.assign(state, parsed);
+          document.getElementById("coupleName").value = state.coupleName || "";
+          document.getElementById("weddingDate").value = state.weddingDate || "";
+          document.getElementById("includeSeparate").checked = !!state.includeSeparate;
+          updateCountdown();
+          saveState();
+          render();
+          showToast("Data berjaya diimport!");
+        } catch (err) {
+          alert("Gagal mengimport fail JSON. Pastikan fail adalah backup yang sah.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAll() {
+      if (!confirm("Set semula semua data ke templat asal Standard KL? Semua perubahan anda akan dipadam.")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        coupleName: "",
+        weddingDate: "",
+        includeSeparate: false,
+        collapsedPhases: {},
+        items: DEFAULT_ITEMS.map(x => ({ ...x }))
+      };
+      document.getElementById("coupleName").value = "";
+      document.getElementById("weddingDate").value = "";
+      document.getElementById("includeSeparate").checked = false;
+      updateCountdown();
+      saveState();
+      render();
+      showToast("Semua data diset semula");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Close modal on backdrop click
+    document.getElementById("addModal").addEventListener("click", (e) => {
+      if (e.target.id === "addModal") closeAddModal();
+    });
+
+    loadState();
+    initControls();
+    render();
+  </script>
+</body>
+</html>
